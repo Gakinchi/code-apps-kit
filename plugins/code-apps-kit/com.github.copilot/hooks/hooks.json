@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "type": "command",
+        "command": "node -e \"try { const path=require('node:path'); const root=process.env.PLUGIN_ROOT||process.env.CLAUDE_PLUGIN_ROOT; if(!root) throw new Error('Plugin root is not set'); require(path.resolve(root,'hooks','guard.js')).main(); } catch(error) { console.error('[code-apps-kit] guard did not run: '+error.message); }\"",
+        "matcher": "bash|powershell|edit|create",
+        "timeoutSec": 20
+      }
+    ]
+  }
+}

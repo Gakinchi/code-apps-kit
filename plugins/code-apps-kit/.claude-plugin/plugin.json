@@ -1,0 +1,20 @@
+{
+  "name": "code-apps-kit",
+  "version": "0.3.3",
+  "description": "Governed rules for building Power Apps code apps with a coding agent: guard hooks, rule skills and a lint preset. Companion to the code-apps-preview plugin.",
+  "author": {
+    "name": "Recursion",
+    "url": "https://recursion.no"
+  },
+  "homepage": "https://github.com/Gakinchi/code-apps-kit",
+  "repository": "https://github.com/Gakinchi/code-apps-kit",
+  "license": "MIT",
+  "keywords": [
+    "power-apps",
+    "code-apps",
+    "governance",
+    "hooks",
+    "guardrails",
+    "power-platform"
+  ]
+}

@@ -1,0 +1,87 @@
+# Code Apps kit: build on every pull request, deploy after a merge to main.
+#
+# Copied to .github/workflows/code-app.yml by /kit-init. Not yet run against a
+# tenant by the kit's authors: try it on a development environment first.
+#
+# How the deploy works (Microsoft Learn, "Publish Power Apps code apps with a
+# service principal", read 2026-11-14):
+# - `pa app push` deploys to the environmentId in power.config.json. There is no
+#   option to pick another environment. Test and production are reached with
+#   Power Platform Pipelines, from the solution this job publishes into.
+# - The service principal can only update an app that already exists. A maker
+#   publishes the first version from their own machine and shares the app once:
+#     pa app share --principal <enterprise-application-object-id> --access edit
+# - The service principal also needs access to the environment.
+#
+# Set up in the GitHub repository:
+# - An environment named `code-app-dev` with required reviewers, holding
+#   secrets PA_CLI_SP_CLIENT_ID, PA_CLI_SP_CLIENT_SECRET, PA_CLI_SP_TENANT_ID
+#   and (optional) variable PA_CLI_SOLUTION_ID.
+# - Branch protection on main that requires the `build` job.
+
+name: code-app
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  # Folder of the code app, relative to the repository root.
+  APP_DIR: .
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ env.APP_DIR }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      # The build script starts with ESLint, so direct network calls and
+      # undeclared connector operations fail here.
+      - run: npm run build
+
+  deploy:
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    environment: code-app-dev
+    concurrency:
+      group: code-app-deploy
+      cancel-in-progress: false
+    defaults:
+      run:
+        working-directory: ${{ env.APP_DIR }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      # The build ends with code-apps-kit-stamp.mjs, which writes the commit to
+      # dist/build-info.json and to a <meta name="code-app-build"> tag.
+      - run: npm run build
+      - name: Record the commit being deployed
+        run: |
+          cat dist/build-info.json
+          echo "Deploying commit \`${GITHUB_SHA}\` to the environment in power.config.json." >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish as the service principal
+        # An empty solution ID is not passed on: the CLI rejects a value that is
+        # not a GUID, and without one it keeps the app's current solution.
+        run: |
+          if [ -n "$SOLUTION_ID" ]; then export PA_CLI_SOLUTION_ID="$SOLUTION_ID"; fi
+          npx --no-install pa app push --non-interactive
+        env:
+          PA_CLI_USE_SP_AUTH: 'true'
+          PA_CLI_SP_CLIENT_ID: ${{ secrets.PA_CLI_SP_CLIENT_ID }}
+          PA_CLI_SP_CLIENT_SECRET: ${{ secrets.PA_CLI_SP_CLIENT_SECRET }}
+          PA_CLI_SP_TENANT_ID: ${{ secrets.PA_CLI_SP_TENANT_ID }}
+          SOLUTION_ID: ${{ vars.PA_CLI_SOLUTION_ID }}

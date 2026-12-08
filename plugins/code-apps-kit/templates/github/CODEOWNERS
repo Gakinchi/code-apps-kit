@@ -1,0 +1,12 @@
+# Code Apps kit, app in {{APP_DIR}}: changes to the kit's rules for this app need
+# a review from the owners below. Turn on "Require review from Code Owners" in
+# the branch protection for main.
+{{PREFIX}}/kit.config.json            {{OWNER}}
+{{PREFIX}}/kit.manifest.json          {{OWNER}}
+{{PREFIX}}/eslint.code-apps-kit.js    {{OWNER}}
+{{PREFIX}}/code-apps-kit-stamp.mjs    {{OWNER}}
+{{PREFIX}}/eslint.config.js           {{OWNER}}
+/.github/workflows/                   {{OWNER}}
+/.github/CODEOWNERS                   {{OWNER}}
+/.github/copilot/                     {{OWNER}}
+/.claude/settings.json                {{OWNER}}

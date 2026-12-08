@@ -1,0 +1,25 @@
+{
+  "name": "code-apps-kit",
+  "owner": {
+    "name": "Recursion"
+  },
+  "metadata": {
+    "description": "Governed agent rules for Power Apps code apps."
+  },
+  "plugins": [
+    {
+      "name": "code-apps-kit",
+      "source": "./plugins/code-apps-kit",
+      "description": "Governed rules for building Power Apps code apps with a coding agent: guard hooks, rule skills and a lint preset. Companion to the code-apps-preview plugin.",
+      "category": "governance",
+      "tags": [
+        "power-apps",
+        "code-apps",
+        "governance",
+        "hooks",
+        "guardrails",
+        "power-platform"
+      ]
+    }
+  ]
+}

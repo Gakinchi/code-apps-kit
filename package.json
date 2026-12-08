@@ -1,0 +1,15 @@
+{
+  "name": "code-apps-kit",
+  "private": true,
+  "version": "0.3.3",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test \"plugins/code-apps-kit/scripts/tests/*.test.js\""
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.5"
+  }
+}

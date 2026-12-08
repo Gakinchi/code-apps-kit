@@ -1,0 +1,15 @@
+{
+  "allowedEnvironments": [],
+  "allowedOperations": {},
+  "publicEnvVariables": [],
+  "requireGit": true,
+  "requireFreshBuild": true,
+  "requireBuildStamp": true,
+  "buildOutput": "dist/index.html",
+  "sources": ["src", "index.html"],
+  "protectedPaths": ["src/generated", ".power"],
+  "confirmGlobalInstall": true,
+  "confirmPlatformChanges": true,
+  "checkCliVersion": true,
+  "gitScope": "repo"
+}
